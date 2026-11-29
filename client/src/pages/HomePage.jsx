@@ -5,10 +5,11 @@ function HomePage() {
   return (
     <div className="all-courses">
       <h1>All Courses</h1>
-      {courses.map((course) => (
-        <CourseCard key={course.id} course={course} />
-      ))
-      }
+      <div className="course-list">
+        {courses.map((course) => (
+          <CourseCard key={course.id} course={course} />
+        ))}
+      </div>
     </div>
   );
 }

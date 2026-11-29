@@ -25,7 +25,7 @@ const courses = [
     id: '2',
     title: 'Conversational Spanish for Beginners',
     shortDescription: 'Start speaking Spanish in everyday situations.',
-    description: 'Hold everyday conversations in Spanish with confidence. Inmerse yourself in the language and culture through practical exercises and real-life scenarios.',
+    description: 'Hold everyday conversations in Spanish with confidence. Immerse yourself in the language and culture through practical exercises and real-life scenarios.',
     image: 'https://picsum.photos/seed/spanish/600/400',
     hours: 30,
     modules: [

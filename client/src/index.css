@@ -185,6 +185,42 @@ h1 {
   box-shadow: var(--shadow);
 }
 
+.search-label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  margin-bottom: calc(var(--space) * 1.5);
+}
+
+.search-input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.no-results {
+  color: var(--color-muted);
+}
+
+.course-category,
+.course-meta {
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
 /* ---------- Tablet: 2 columns ---------- */
 @media (min-width: 600px) {
   main {

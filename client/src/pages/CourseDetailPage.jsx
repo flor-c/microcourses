@@ -23,6 +23,9 @@ function CourseDetailPage() {
       <Link to="/" className="back-link">← Back to all courses</Link>
       <img src={course.image} alt={course.title} />
       <h1>{course.title}</h1>
+      <p className="course-meta">
+        {course.category} · {course.duration} hours · Taught by {course.instructor}
+      </p>
       <p>{course.description}</p>
 
       <h2>What you'll learn</h2>

@@ -5,7 +5,9 @@ const courses = [
     shortDescription: 'Learn the art of sourdough baking.',
     description: 'Bake a reliable sourdough loaf at home. Learn the fundamentals of sourdough baking, including starter maintenance, dough fermentation, shaping, and baking techniques to create delicious homemade bread.',
     image: 'https://picsum.photos/seed/sourdough/600/400',
-    hours: 8,
+    duration: 8,
+    instructor: 'Marta Lindqvist',
+    category: 'Food & Cooking',
     modules: [
       {
         title: 'Creating and caring for your starter', duration: 2
@@ -27,7 +29,9 @@ const courses = [
     shortDescription: 'Start speaking Spanish in everyday situations.',
     description: 'Hold everyday conversations in Spanish with confidence. Immerse yourself in the language and culture through practical exercises and real-life scenarios.',
     image: 'https://picsum.photos/seed/spanish/600/400',
-    hours: 30,
+    duration: 30,
+    instructor: 'Diego Fernández',
+    category: 'Languages',
     modules: [
       {
         title: 'Greetings and introductions', duration: 6
@@ -52,7 +56,9 @@ const courses = [
     shortDescription: 'Learn the fundamentals of smartphone photography.',
     description: 'Capture stunning photos with your smartphone. Learn composition, lighting, and editing techniques to improve your mobile photography skills.',
     image: 'https://picsum.photos/seed/photography/600/400',
-    hours: 6,
+    duration: 6,
+    instructor: 'Aiko Tanaka',
+    category: 'Creative Arts',
     modules: [
       {
         title: 'Getting to know your camera app', duration: 1
@@ -74,7 +80,9 @@ const courses = [
     shortDescription: 'Learn the fundamentals of personal finance.',
     description: 'Take control of your financial future. Learn essential money management skills, including budgeting, saving, and investing.',
     image: 'https://picsum.photos/seed/finance/600/400',
-    hours: 10,
+    duration: 10,
+    instructor: "James O'Connell",
+    category: 'Business $ Finance',
     modules: [
       {
         title: 'Building a budget that works', duration: 3
@@ -96,7 +104,9 @@ const courses = [
     shortDescription: 'Learn the basics of graphic design.',
     description: 'Discover the principles of graphic design and how to create visually appealing compositions. From color theory to typography, build your design skills from the ground up.',
     image: 'https://picsum.photos/seed/design/600/400',
-    hours: 20,
+    duration: 20,
+    instructor: 'Priya Raman',
+    category: 'Creative Arts',
     modules: [
       {
         title: 'Design principles', duration: 5
@@ -118,7 +128,9 @@ const courses = [
     shortDescription: 'Learn the fundamentals of web development.',
     description: 'Get started with web development. Learn HTML, CSS, and JavaScript to build your first website.',
     image: 'https://picsum.photos/seed/webdev/600/400',
-    hours: 40,
+    duration: 40,
+    instructor: 'Liam Nguyen',
+    category: 'Technology',
     modules: [
       {
         title: 'How the web works', duration: 5

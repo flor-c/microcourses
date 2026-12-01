@@ -7,7 +7,8 @@ function CourseCard({ course }) {
       <img src={course.image} alt={course.title} />
       <h2>{course.title}</h2>
       <p>{course.shortDescription}</p>
-      <p>{course.hours} hours</p>
+      <p className="course-category">{course.category}</p>
+      <p>{course.duration} hours · {course.instructor}</p>
       <Button to={`/courses/${course.id}`}>View Details</Button>
     </div>
   );

@@ -1,9 +1,19 @@
-import { useState } from "react";
-import courses from "../data/courses";
+import { useEffect, useState } from "react";
+import { getCourses } from "../api/courses";
 import CourseCard from "../components/CourseCard";
 
 function HomePage() {
+  const [courses, setCourses] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    getCourses()
+      .then((data) => setCourses(data))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
 
   const term = search.trim().toLowerCase();
   const filteredCourses = courses.filter(
@@ -11,6 +21,18 @@ function HomePage() {
       course.title.toLowerCase().includes(term) ||
       course.category.toLowerCase().includes(term)
   );
+
+  if (loading) {
+    return <p className="status-message">Loading courses...</p>;
+  }
+
+  if (error) {
+    return (
+      <p className="status-message error">
+        Could not load courses: {error}. Please try again later.
+      </p>
+    );
+  }
 
   return (
     <div className="all-courses">
@@ -33,7 +55,7 @@ function HomePage() {
       ) : (
         <div className="course-list">
           {filteredCourses.map((course) => (
-            <CourseCard key={course.id} course={course} />
+            <CourseCard key={course._id} course={course} />
           ))}
         </div>
       )}

@@ -9,7 +9,7 @@ function CourseCard({ course }) {
       <p>{course.shortDescription}</p>
       <p className="course-category">{course.category}</p>
       <p>{course.duration} hours · {course.instructor}</p>
-      <Button to={`/courses/${course.id}`}>View Details</Button>
+      <Button to={`/courses/${course._id}`}>View details</Button>
     </div>
   );
 }

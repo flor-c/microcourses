@@ -2,7 +2,7 @@ import "dotenv/config";
 import mongoose from "mongoose";
 import connectDB from "./config/db.js";
 import Course from "./models/Course.js";
-import courses from "../client/src/data/courses.js";
+import courses from "./data/courses.js";
 
 async function seed() {
   await connectDB();

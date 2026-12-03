@@ -221,6 +221,16 @@ h1 {
   color: var(--color-muted);
 }
 
+.status-message {
+  padding: calc(var(--space) * 2) 0;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.status-message.error {
+  color: #b42318;
+}
+
 /* ---------- Tablet: 2 columns ---------- */
 @media (min-width: 600px) {
   main {

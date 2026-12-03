@@ -1,26 +1,44 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import courses from "../data/courses";
+import { getCourse } from "../api/courses";
 import ModuleList from "../components/ModuleList";
 import Button from "../components/Button";
 
 function CourseDetailPage() {
   const { id } = useParams();
+  const [course, setCourse] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [enrolled, setEnrolled] = useState(false);
 
-  const course = courses.find((c) => c.id === id);
-  if (!course) {
+  useEffect(() => {
+    getCourse(id)
+      .then((data) => setCourse(data))
+      .catch((err) => setError(err))
+      .finally(() => setLoading(false));
+  }, [id]);
+
+  if (loading) {
+    return <p className="status-message">Loading course...</p>;
+  }
+
+  if (error) {
+    const notFound = error.status === 404 || error.status === 400;
+
     return (
       <div className="course-detail">
-        <h1>Course not found</h1>
+        <h1>{notFound ? "Course not found" : "Something went wrong"}</h1>
+        {!notFound && <p>Could not load this course: {error.message}</p>}
         <Link to="/">Back to all courses</Link>
       </div>
-    )
+    );
   }
 
   return (
     <div className="course-detail">
-      <Link to="/" className="back-link">← Back to all courses</Link>
+      <Link to="/" className="back-link">
+        ← Back to all courses
+      </Link>
       <img src={course.image} alt={course.title} />
       <h1>{course.title}</h1>
       <p className="course-meta">
@@ -32,9 +50,11 @@ function CourseDetailPage() {
       <ModuleList modules={course.modules} />
 
       <Button onClick={() => setEnrolled(true)} disabled={enrolled}>
-        {enrolled ? "Enrolled" : "Enrol Now"}
+        {enrolled ? "Enrolled" : "Enrol now"}
       </Button>
-      {enrolled && <p className="enrol-message">You're enrolled in {course.title}!</p>}
+      {enrolled && (
+        <p className="enrol-message">You're enrolled in {course.title}!</p>
+      )}
     </div>
   );
 }

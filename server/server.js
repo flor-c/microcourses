@@ -13,6 +13,19 @@ const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
 app.use(cors({ origin: CLIENT_URL }));
 app.use(express.json({ limit: "10kb" }));
 
+// Log each request with its cache status and time taken
+app.use((req, res, next) => {
+  const start = performance.now();
+
+  res.on("finish", () => {
+    const ms = (performance.now() - start).toFixed(1);
+    const cache = res.getHeader("X-Cache") || "-";
+    console.log(`${req.method} ${req.originalUrl} ${res.statusCode} ${cache} ${ms}ms`);
+  });
+
+  next();
+});
+
 // Health check
 app.get("/health", (req, res) => {
   res.json({ status: "ok" });

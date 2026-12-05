@@ -1,12 +1,21 @@
 import { Router } from "express";
 import mongoose from "mongoose";
 import Course from "../models/Course.js";
+import { getCache, setCache, clearCache } from "../cache.js";
 
 const router = Router();
 
 // GET /courses - list all courses
 router.get("/", async (req, res) => {
+  const cached = getCache("courses:all");
+  if (cached) {
+    res.set("X-Cache", "HIT");
+    return res.json(cached);
+  }
+
   const courses = await Course.find().sort({ createdAt: 1 });
+  setCache("courses:all", courses);
+  res.set("X-Cache", "MISS");
   res.json(courses);
 });
 
@@ -18,12 +27,20 @@ router.get("/:id", async (req, res) => {
     return res.status(400).json({ message: "Invalid course id" });
   }
 
+  const key = `course:${id}`;
+  const cached = getCache(key);
+  if (cached) {
+    res.set("X-Cache", "HIT");
+    return res.json(cached);
+  }
+
   const course = await Course.findById(id);
 
   if (!course) {
     return res.status(404).json({ message: "Course not found" });
   }
-
+  setCache(key, course);
+  res.set("X-Cache", "MISS");
   res.json(course);
 });
 
@@ -43,6 +60,7 @@ router.post("/", async (req, res) => {
     modules,
   });
 
+  clearCache();
   res.status(201).json(course);
 });
 

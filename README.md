@@ -116,10 +116,6 @@ Each component is saved as a Git tag:
 
 The `main` branch has the finished app, including caching.
 
-## Notes
-
-- I used **Vite** instead of Create React App, because Create React App is no longer maintained.
-
 ## Author
 
 Florencia Cief · [florcief.com](https://florcief.com) · [GitHub](https://github.com/flor-c) · [LinkedIn](https://linkedin.com/in/flor-cief)

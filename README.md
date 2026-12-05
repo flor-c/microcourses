@@ -96,26 +96,11 @@ npm run dev
 
 Open the link it shows (usually http://localhost:5173). Both servers must be running at the same time.
 
-## Caching
+## Caching, load balancing and high availability
 
-The API caches course data in memory (`server/cache.js`):
-
-- The first request reads from MongoDB and saves a copy for **60 seconds**. Requests in those 60 seconds get the copy.
-- Adding a course with `POST /courses` **clears the cache**, so the new course appears straight away.
-- Each response has an `X-Cache` header (`HIT` or `MISS`), and the server terminal logs the time of each request.
-
-In my test, a request from MongoDB took 56.8 ms and a request from the cache took 1.6 to 4.3 ms.
-
-In production I would use **Redis**, a shared cache that all servers can use, together with pagination and database indexes.
-
-## Load balancing (plan)
-
-I would run several copies of the Express server behind a load balancer such as **Nginx**. It would share requests between them using **round robin**, and check the `/health` route to stop sending requests to a server that is down. Auto-scaling would add or remove copies depending on CPU and memory use.
-
-## High availability (plan)
-
-- **App:** several server copies in different availability zones, restarted automatically if they crash (PM2 or Docker).
-- **Database:** a MongoDB **replica set** (three copies of the data) with automatic failover, plus Atlas backups to recover from mistakes.
+- **Caching:** the API keeps course data in memory for 60 seconds and clears it when a course is added. Each response has an `X-Cache` header (`HIT` or `MISS`). In my test, the cache made requests more than 10 times faster. In production I would use Redis.
+- **Load balancing:** several copies of the server behind Nginx, using round robin and the `/health` route to skip servers that are down.
+- **High availability:** server copies in different availability zones, and a MongoDB replica set with backups.
 
 The full explanation is in my project reflection document.
 
@@ -134,7 +119,6 @@ The `main` branch has the finished app, including caching.
 ## Notes
 
 - I used **Vite** instead of Create React App, because Create React App is no longer maintained.
-- I used Claude (Anthropic) as a tutor and coding assistant during this project. Details are in the reflection document.
 
 ## Author
 

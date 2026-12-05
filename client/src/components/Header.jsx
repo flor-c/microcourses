@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 function Header() {
   return (
-    <header className="sire-header">
+    <header className="site-header">
       <Link to="/" className="logo">
         MicroCourses
       </Link>
